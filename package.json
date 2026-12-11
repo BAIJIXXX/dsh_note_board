@@ -1,0 +1,65 @@
+{
+  "name": "dsh-note-board",
+  "version": "0.1.0",
+  "description": "Multi-board sticky notes in the DSH right sidebar, with two-level AI locks (board + note) and a hard backend filter that keeps locked content away from the model.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "sticky-notes",
+    "note-board",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "author": "BAIJIXXX",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BAIJIXXX/dsh_note_board.git"
+  },
+  "homepage": "https://github.com/BAIJIXXX/dsh_note_board#readme",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/model.js",
+    "lib/server/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "typescript": "^5.7.2"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

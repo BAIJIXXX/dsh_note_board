@@ -1,0 +1,22 @@
+# dsh-note-board bundle patch
+#
+# This file is the `dsh.bundle.patch` layer of the package. Installing the
+# plugin through the CLI (`dsh plugin --profile <name> add dsh-note-board`)
+# appends this package to the profile's bundle stack, and the next boot merges
+# this single `insert` exactly like a manual mount line in the profile's own
+# `cordis.patch.yml` would.
+#
+# The row mounts this package as one Cordis plugin: its Host half (`lib/index.js`
+# — the two Agent tools, the prompt context, and the `/api/note-board` route) and
+# its Client half (`lib/client.js` — the right-sidebar tab and the composer
+# entry).
+#
+# Do not mount this package twice in one profile: two rows would register the
+# `/api/note-board` route twice and the loader would reject the whole tree. If an
+# aggregate bundle already mounts `dsh-note-board` under its own entry id, keep
+# this row disabled in the profile's own patch layer instead of adding a
+# conditional expression here — an expression evaluated at insert time sees the
+# install order, not the final tree.
+- insert:
+    - id: note-board
+      name: 'dsh-note-board'

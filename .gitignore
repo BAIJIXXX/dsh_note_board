@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build scratch (the published bundle lives in lib/)
+lib/.client/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local verification helpers that mint a browser cookie never belong in git
+scripts/verify-route.mjs
