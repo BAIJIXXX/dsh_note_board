@@ -491,6 +491,9 @@ export function NoteBoardTab(props: BoardTabProps): React.ReactElement {
         createLabel={createLabel}
         onToggleAutoInject={() => controller.toggleAutoInject()}
         onOpenContext={() => setContextOpen(true)}
+        onToggleBoardLock={
+          activeBoard === undefined ? undefined : () => controller.toggleBoardLock(activeBoard.id)
+        }
       />
 
       {showHome ? (

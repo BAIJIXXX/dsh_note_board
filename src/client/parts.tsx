@@ -5,7 +5,7 @@
 import * as React from 'react'
 import type { BoardMode, NoteBoardData } from '../model'
 import { contextPreview, formatTimestamp, sortBoards } from './model'
-import { BoardIcon, CloseIcon, ModeIcon, PanelLeftIcon, PlusIcon, SearchIcon, SparkleIcon } from './icons'
+import { BoardIcon, CloseIcon, LockIcon, ModeIcon, PanelLeftIcon, PlusIcon, SearchIcon, SparkleIcon, UnlockIcon } from './icons'
 import type { ToastState } from './ui'
 
 /** Props of {@link TopBar}. */
@@ -22,6 +22,8 @@ export interface TopBarProps {
   createLabel: string
   onToggleAutoInject(): void
   onOpenContext(): void
+  /** Present in minimal mode, where no sub-board header carries the lock. */
+  onToggleBoardLock?: () => void
 }
 
 /** Mode chips, navigation, search, the AI-context toggle, and the create button. */
@@ -64,6 +66,17 @@ export function TopBar(props: TopBarProps): React.ReactElement {
             多板
           </button>
         </div>
+        {!multi && board !== undefined && props.onToggleBoardLock !== undefined ? (
+          <button
+            type="button"
+            className="dnb-icon-btn"
+            data-locked={board.aiLocked}
+            title={board.aiLocked ? '极简模式的板块已对 AI 隔离，点击解锁' : '锁定极简模式的板块，禁止 AI 读取'}
+            onClick={props.onToggleBoardLock}
+          >
+            {board.aiLocked ? <LockIcon /> : <UnlockIcon />}
+          </button>
+        ) : null}
         <button
           type="button"
           className="dnb-btn dnb-btn-primary"
