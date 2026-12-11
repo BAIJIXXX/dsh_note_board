@@ -58,6 +58,22 @@ dsh plugin --profile desktop add github:BAIJIXXX/dsh_note_board
 
 > 同一个 profile 只能挂载一次本插件：两条行会重复注册 `/api/note-board` 路由，加载器会拒绝整棵树。若某个聚合包已经挂载了 `dsh-note-board`，请在 profile 自己的 `cordis.patch.yml` 里把这一行 `disabled: true`，而不要在本包补丁里加条件表达式（插入时的表达式只能看到安装顺序，看不到最终树）。
 
+### 方式 C：从本地源码装（离线 / 代理故障时）
+
+`github:` 规格需要 pnpm 能访问 GitHub。如果本机 git 配了一个没有运行的代理，安装会报
+`fatal: unable to access 'https://github.com/...': Failed to connect ... over proxy`。两种解法：
+
+```bash
+# 1) 让 git 直连（不改全局配置，只本次生效）
+git -c http.proxy= -c https.proxy= ls-remote https://github.com/BAIJIXXX/dsh_note_board
+
+# 2) 直接从本地 checkout 装（ASCII 路径，避免某些工具把非 ASCII 路径写坏）
+mklink /J C:\Users\<you>\.dsh\dev\dsh-note-board <仓库路径>
+dsh plugin --profile desktop add file:C:/Users/<you>/.dsh/dev/dsh-note-board
+```
+
+本地 `file:` 安装是**副本**：改完源码执行 `npm run build` 后需要重新安装（或把 `lib/` 重新拷进 profile 的 `node_modules/dsh-note-board`），并重启 dsh 让客户端 bundle 重新快照。
+
 ## 使用
 
 | 场景 | 操作 |
